@@ -2902,9 +2902,9 @@ function initNewYear3D() {
     }
 
     // На телефоне ограничиваем частоту до 30 FPS
-    if (isMobile && timestamp - lastFrameTime < 42) {
-      return;
-    }
+    if (isMobile && timestamp - lastFrameTime < 16.67) {
+  return;
+}
 
     lastFrameTime = timestamp;
 
