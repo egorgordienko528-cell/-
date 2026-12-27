@@ -884,7 +884,7 @@ function initNewYear3D() {
   renderer.setPixelRatio(
     Math.min(
       window.devicePixelRatio || 1,
-      isMobile ? 1.15 : 1.8
+      isMobile ? 0.85 : 1.8
     )
   );
 
@@ -1117,8 +1117,8 @@ function initNewYear3D() {
   const needleGeometry = new THREE.ConeGeometry(0.028, 0.19, 5, 1);
 
   const mainBranchCapacity = 280;
-  const twigCapacity = isMobile ? 900 : 1500;
-    const needleCapacity = isMobile ? 5200 : 10000;
+  const twigCapacity = isMobile ? 700 : 1500;
+    const needleCapacity = isMobile ? 3800 : 10000;
 
   const mainBranches = new THREE.InstancedMesh(
     mainBranchGeometry, branchMaterials[0], mainBranchCapacity
@@ -2902,7 +2902,7 @@ function initNewYear3D() {
     }
 
     // На телефоне ограничиваем частоту до 30 FPS
-    if (isMobile && timestamp - lastFrameTime < 33) {
+    if (isMobile && timestamp - lastFrameTime < 42) {
       return;
     }
 
