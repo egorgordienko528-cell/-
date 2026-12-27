@@ -1,0 +1,3454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Наш 2026 ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+body { min-height: 100vh; }
+.hidden { display: none !important; }
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ЭКРАН ПАРОЛЯ */
+
+#lockScreen {
+  justify-content: center;
+  overflow: hidden;
+}
+
+.message {
+  max-width: 340px;
+  margin: 0 0 30px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.heart {
+  position: relative;
+  width: 310px;
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 0 20px #ff003c) drop-shadow(0 0 45px #ff003c);
+}
+
+.heart-shape {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  background: linear-gradient(145deg,#ff526e,#e60032 65%,#9e001f);
+  transform: rotate(-45deg);
+  border-radius: 22px;
+}
+
+.heart-shape::before,
+.heart-shape::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.heart-shape::before { top: -95px; left: 0; }
+.heart-shape::after { left: 95px; top: 0; }
+
+.heart-content {
+  position: relative;
+  z-index: 2;
+  width: 190px;
+  text-align: center;
+  padding-top: 15px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  border: 1px solid white;
+}
+
+.dot.active {
+  background: white;
+  box-shadow: 0 0 8px white;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3,42px);
+  justify-content: center;
+  gap: 7px;
+}
+
+.key {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 50%;
+  background: rgba(100,0,20,.25);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.key:active {
+  background: white;
+  color: #c00030;
+}
+
+.key.zero { grid-column: 2; }
+
+.error {
+  height: 18px;
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+#homeScreen {
+  justify-content: flex-start;
+  padding-top: 48px;
+}
+
+.home-title {
+  margin: 10px 0 34px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.apps {
+  width: 100%;
+  max-width: 390px;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px 14px;
+}
+
+.app {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-icon {
+  width: min(100%,100px);
+  aspect-ratio: 1;
+  border-radius: 23px;
+  background: linear-gradient(145deg,#ff5577,#c90038);
+  box-shadow: 0 0 16px rgba(255,0,65,.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  transition: transform .15s;
+  overflow: hidden;
+}
+
+.app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app:active .app-icon { transform: scale(.91); }
+
+.app-name {
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* СТРАНИЦА МЕСЯЦА */
+
+#monthScreen {
+  display: block;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+}
+
+/* НОВОГОДНЯЯ СТРАНИЦА */
+
+#newYearScreen {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px 12px 30px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(23,91,48,.42), transparent 52%),
+    radial-gradient(ellipse at 50% 100%, #102016 0%, #030704 52%, #000 85%);
+}
+
+.newyear-scene {
+  width: 100%;
+  max-width: 560px;
+  height: min(78vh, 790px);
+  min-height: 590px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(ellipse at 50% 48%, rgba(24,75,42,.24), transparent 67%);
+}
+
+#newYear3DCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.newyear-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  text-align: center;
+  color: rgba(245,224,178,.72);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px #000;
+  pointer-events: none;
+}
+
+.newyear-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(49,180,89,.18), transparent 70%);
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+/* ОБЩИЕ ЭЛЕМЕНТЫ */
+
+.top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+
+.back-button {
+  border: 1px solid #ff5577;
+  background: #26000c;
+  color: white;
+  border-radius: 20px;
+  padding: 11px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.month-heading {
+  margin: 0;
+  text-align: center;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.photo-count {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.photo-grid {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 5px;
+}
+
+.photo-tile {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: #171717;
+  cursor: pointer;
+}
+
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .2s;
+}
+
+.photo-tile:active img { transform: scale(.96); }
+
+.no-photos {
+  color: #aaa;
+  text-align: center;
+  padding: 35px 10px;
+}
+
+/* ПРОСМОТР ФОТО */
+
+.viewer {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.97);
+  padding: 55px 12px 65px;
+}
+
+.viewer-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.viewer-close,
+.viewer-arrow {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(30,30,30,.75);
+  color: #fff;
+  cursor: pointer;
+}
+
+.viewer-close {
+  top: 14px;
+  right: 15px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.viewer-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 54px;
+  border-radius: 14px;
+  font-size: 27px;
+}
+
+.viewer-prev { left: 10px; }
+.viewer-next { right: 10px; }
+
+.viewer-position {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #ddd;
+  font-size: 14px;
+}
+
+/* =================================================
+   АНИМАЦИЯ ОТКРЫТИЯ ПОДАРКА И КОНВЕРТА
+================================================= */
+
+.gift-interaction-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.gift-open-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  padding: 14px 25px;
+  border: 1px solid rgba(255,224,165,.8);
+  border-radius: 30px;
+  background: linear-gradient(135deg,#9e092b,#d51e43);
+  color: #fff3d5;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  box-shadow: 0 0 22px rgba(255,65,95,.4);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: giftPromptPulse 2s ease-in-out infinite;
+  transition: opacity .5s, transform .5s;
+}
+
+@keyframes giftPromptPulse {
+  0%,100% {
+    box-shadow: 0 0 15px rgba(255,65,95,.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255,65,95,.7);
+  }
+}
+
+.gift-open-prompt.opening {
+  opacity: 0;
+  transform: translate(-50%, 15px);
+  pointer-events: none;
+}
+
+.gift-envelope-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  background: rgba(0,0,0,.77);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .65s, visibility .65s;
+}
+
+.gift-envelope-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gift-envelope-card {
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  transform: translateY(25px) scale(.92);
+  transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-envelope-overlay.visible .gift-envelope-card {
+  transform: translateY(0) scale(1);
+}
+
+.gift-envelope-title {
+  color: #ffe4b0;
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-shadow: 0 0 18px rgba(255,190,100,.4);
+}
+
+.gift-envelope-instruction {
+  color: #e7d3bd;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+/* КОНВЕРТ */
+
+.gift-envelope {
+  position: relative;
+  display: block;
+  width: min(100%, 310px);
+  aspect-ratio: 1.55;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#f5dfba,#c99a61);
+  border: 1px solid #f7deb0;
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.5),
+    0 0 25px rgba(255,202,120,.15);
+}
+
+/* ЛИСТ ВНУТРИ */
+
+.gift-envelope-letter {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  right: 7%;
+  top: 8%;
+  bottom: 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg,#fffaf0,#f0dfc5);
+  color: #69202a;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  transition: transform 1s cubic-bezier(.2,.8,.25,1);
+}
+
+.gift-letter-heading {
+  font-size: 19px;
+  font-weight: 700;
+  color: #9e1836;
+}
+
+.gift-letter-message {
+  max-width: 100%;
+  color: #63443c;
+  font-family: Georgia,serif;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .9s .5s, transform .9s .5s;
+}
+
+.gift-envelope.is-open .gift-envelope-letter {
+  transform: translateY(-48%);
+}
+
+.gift-envelope.is-open .gift-letter-message {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ПЕРЕДНЯЯ ЧАСТЬ КОНВЕРТА */
+
+.gift-envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#e8c28e,#b77b47);
+  clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  filter: drop-shadow(0 -2px 3px rgba(0,0,0,.1));
+  pointer-events: none;
+}
+
+/* ОТКРЫВАЮЩИЙСЯ КЛАПАН */
+
+.gift-envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 61%;
+  z-index: 5;
+  background: linear-gradient(145deg,#f2d3a6,#c18a55);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform .85s cubic-bezier(.2,.7,.2,1);
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.2));
+  pointer-events: none;
+}
+
+.gift-envelope.is-open .gift-envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* ПЕЧАТЬ-СЕРДЦЕ */
+
+.gift-envelope-seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%,-50%);
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffe4ae;
+  font-size: 21px;
+  background: radial-gradient(circle at 35% 30%,#f26b79,#a5002e 70%);
+  box-shadow: 0 3px 9px rgba(80,0,15,.4);
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+}
+
+.gift-envelope.is-open .gift-envelope-seal {
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.5);
+}
+
+.gift-envelope-close {
+  margin-top: 28px;
+  padding: 11px 23px;
+  border: 1px solid rgba(255,226,175,.55);
+  border-radius: 25px;
+  background: rgba(100,15,35,.7);
+  color: #ffe7c0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media(max-width:380px) {
+  .heart { transform: scale(.88); }
+  .apps { gap: 20px 10px; }
+  .app-icon { border-radius: 19px; }
+  .photo-grid { gap: 3px; }
+  .newyear-scene { min-height: 540px; height: 75vh; }
+
+  .gift-open-prompt {
+    font-size: 13px;
+    padding: 12px 19px;
+  }
+
+  .gift-envelope-card {
+    max-width: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newyear-hint { opacity: .65; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ВВОД ПАРОЛЯ -->
+
+<section class="screen" id="lockScreen">
+
+  <div class="message">
+    чтобы пройти дальше нужно ввести код-пароль,<br>
+    пароль — дата начала наших отношений
+  </div>
+
+  <div class="heart">
+    <div class="heart-shape"></div>
+
+    <div class="heart-content">
+      <div class="dots" id="dots"></div>
+
+      <div class="keypad">
+        <button class="key" onclick="press(1)">1</button>
+        <button class="key" onclick="press(2)">2</button>
+        <button class="key" onclick="press(3)">3</button>
+        <button class="key" onclick="press(4)">4</button>
+        <button class="key" onclick="press(5)">5</button>
+        <button class="key" onclick="press(6)">6</button>
+        <button class="key" onclick="press(7)">7</button>
+        <button class="key" onclick="press(8)">8</button>
+        <button class="key" onclick="press(9)">9</button>
+        <button class="key zero" onclick="press(0)">0</button>
+      </div>
+
+      <div class="error" id="error"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<section class="screen hidden" id="homeScreen">
+  <div class="home-title">Наш 2026 ❤️</div>
+  <div class="apps" id="apps"></div>
+</section>
+
+<!-- СТРАНИЦА МЕСЯЦА -->
+
+<section class="hidden" id="monthScreen">
+
+  <div class="top-line">
+    <button class="back-button" onclick="goHome()">← Назад</button>
+    <h1 class="month-heading" id="monthTitle"></h1>
+    <span style="width:82px"></span>
+  </div>
+
+  <div class="photo-count" id="photoCount"></div>
+  <div class="photo-grid" id="photoGrid"></div>
+</section>
+
+<!-- НОВОГОДНЯЯ СТРАНИЦА -->
+
+<section class="hidden" id="newYearScreen">
+
+  <div class="top-line">
+    <button class="back-button" onclick="goHome()">← Назад</button>
+    <h1 class="month-heading">Новый год</h1>
+    <span style="width:82px"></span>
+  </div>
+
+  <div class="newyear-scene" id="newYearScene">
+    <div class="newyear-glow"></div>
+    <canvas id="newYear3DCanvas" aria-label="Объёмная новогодняя ёлка и подарок"></canvas>
+    <div class="newyear-hint">Проведи пальцем, чтобы повернуть сцену</div>
+  </div>
+</section>
+
+<!-- ПРОСМОТР ФОТО -->
+
+<div class="viewer hidden" id="viewer" onclick="viewerBackgroundClick(event)">
+
+  <button class="viewer-close" onclick="closeViewer()" aria-label="Закрыть">×</button>
+
+  <button class="viewer-arrow viewer-prev" onclick="showPrevious(event)" aria-label="Предыдущее фото">‹</button>
+
+  <img class="viewer-image" id="viewerImage" src="" alt="Фотография">
+
+  <button class="viewer-arrow viewer-next" onclick="showNext(event)" aria-label="Следующее фото">›</button>
+
+  <div class="viewer-position" id="viewerPosition"></div>
+</div>
+
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"
+  onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';"
+></script>
+
+<script>
+
+/* =========================================================
+   НОВАЯ 3D-СЦЕНА
+========================================================= */
+
+let newYear3D = null;
+
+function initNewYear3D() {
+
+  const canvas = document.getElementById("newYear3DCanvas");
+  const host = document.getElementById("newYearScene");
+
+  if (!canvas || !host || !window.THREE) {
+    if (host) {
+      host.innerHTML =
+        '<div style="padding:40px 20px;text-align:center;color:#f5dca0">Не удалось загрузить 3D-библиотеку. Обнови страницу или проверь доступ к CDN.</div>';
+    }
+    return;
+  }
+
+  const THREE = window.THREE;
+
+  /* ИНТЕРАКТИВНЫЙ СЛОЙ ПОДАРКА И ПИСЬМА */
+
+  const oldGiftLayer = host.querySelector(".gift-interaction-layer");
+
+  if (oldGiftLayer) {
+    oldGiftLayer.remove();
+  }
+
+  const giftInteractionLayer = document.createElement("div");
+
+  giftInteractionLayer.className = "gift-interaction-layer";
+
+  giftInteractionLayer.innerHTML = `
+    <button class="gift-open-prompt" type="button">
+      Нажми, чтобы открыть ❤️
+    </button>
+
+    <div class="gift-envelope-overlay" aria-hidden="true">
+
+      <div class="gift-envelope-card">
+
+        <div class="gift-envelope-title">
+          Для тебя ❤️
+        </div>
+
+        <div class="gift-envelope-instruction">
+          Нажми на конверт, чтобы открыть письмо
+        </div>
+
+        <button class="gift-envelope" type="button" aria-label="Открыть конверт">
+
+          <span class="gift-envelope-back"></span>
+
+          <span class="gift-envelope-letter">
+            <span class="gift-letter-heading">
+              Моё письмо ❤️
+            </span>
+
+            <span class="gift-letter-message">
+              Текст письма добавим позже ❤️
+            </span>
+          </span>
+
+          <span class="gift-envelope-front"></span>
+          <span class="gift-envelope-flap"></span>
+
+          <span class="gift-envelope-seal">
+            ♥
+          </span>
+
+        </button>
+
+        <button class="gift-envelope-close" type="button">
+          Вернуться к ёлке
+        </button>
+
+      </div>
+
+    </div>
+  `;
+
+  host.appendChild(giftInteractionLayer);
+
+  const giftOpenPrompt = giftInteractionLayer.querySelector(
+    ".gift-open-prompt"
+  );
+
+  const giftEnvelopeOverlay = giftInteractionLayer.querySelector(
+    ".gift-envelope-overlay"
+  );
+
+  const giftEnvelope = giftInteractionLayer.querySelector(
+    ".gift-envelope"
+  );
+
+  const giftEnvelopeClose = giftInteractionLayer.querySelector(
+    ".gift-envelope-close"
+  );
+
+  const giftEnvelopeInstruction = giftInteractionLayer.querySelector(
+    ".gift-envelope-instruction"
+  );
+
+  giftInteractionLayer.addEventListener("pointerdown", event => {
+    event.stopPropagation();
+  });
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: "high-performance"
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = null;
+  scene.fog = new THREE.FogExp2(0x06150b, 0.035);
+
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(8.4, 6.0, 12.5);
+  camera.lookAt(0, 3.0, 0);
+
+  /* ОСВЕЩЕНИЕ */
+
+  scene.add(new THREE.HemisphereLight(0xc9e8d4, 0x17130b, 1.8));
+
+  const keyLight = new THREE.DirectionalLight(0xffe4b6, 3.2);
+  keyLight.position.set(-5, 9, 7);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.left = -7;
+  keyLight.shadow.camera.right = 7;
+  keyLight.shadow.camera.top = 9;
+  keyLight.shadow.camera.bottom = -5;
+  keyLight.shadow.bias = -0.0003;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.PointLight(0x3b9d5a, 18, 14, 2);
+  fillLight.position.set(-4, 3, -4);
+  scene.add(fillLight);
+
+  const warmLight = new THREE.PointLight(0xffb84e, 25, 12, 2);
+  warmLight.position.set(3, 5, 4);
+  scene.add(warmLight);
+
+  const frontLight = new THREE.PointLight(0xffe6bf, 10, 10, 2);
+  frontLight.position.set(0, 4, 8);
+  scene.add(frontLight);
+
+  const world = new THREE.Group();
+  scene.add(world);
+
+  /* ПОЛ */
+
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(5.8, 80),
+    new THREE.MeshStandardMaterial({
+      color: 0x07150b,
+      roughness: 0.9,
+      metalness: 0.02
+    })
+  );
+
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.06;
+  floor.receiveShadow = true;
+  world.add(floor);
+
+  /* ОБЪЁМНЫЙ СНЕЖНЫЙ СУГРОБ ПОД ЁЛКОЙ */
+
+  const snowDriftMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xeaf3f5,
+    roughness: 0.88,
+    metalness: 0,
+    clearcoat: 0.18,
+    clearcoatRoughness: 0.8
+  });
+
+  const snowDrift = new THREE.Group();
+
+  const mainSnowDrift = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 64, 40),
+    snowDriftMaterial
+  );
+
+  mainSnowDrift.scale.set(2.35, 0.20, 2.05);
+  mainSnowDrift.position.set(0, 0.025, 0);
+  mainSnowDrift.receiveShadow = true;
+  mainSnowDrift.castShadow = true;
+  snowDrift.add(mainSnowDrift);
+
+  const snowLumps = [
+    { x: -1.55, z: -0.65, sx: 0.75, sy: 0.13, sz: 0.48 },
+    { x: 1.55, z: -0.75, sx: 0.72, sy: 0.14, sz: 0.52 },
+    { x: -1.65, z: 0.65, sx: 0.78, sy: 0.12, sz: 0.55 },
+    { x: 1.55, z: 0.75, sx: 0.75, sy: 0.15, sz: 0.53 },
+    { x: -0.65, z: 1.55, sx: 0.82, sy: 0.12, sz: 0.48 },
+    { x: 0.75, z: 1.5, sx: 0.8, sy: 0.14, sz: 0.5 },
+    { x: -0.65, z: -1.55, sx: 0.75, sy: 0.13, sz: 0.48 },
+    { x: 0.75, z: -1.55, sx: 0.82, sy: 0.12, sz: 0.5 }
+  ];
+
+  snowLumps.forEach((item, i) => {
+
+    const lump = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 32, 24),
+      snowDriftMaterial
+    );
+
+    lump.position.set(item.x, 0.015, item.z);
+    lump.scale.set(item.sx, item.sy, item.sz);
+    lump.rotation.y = i * 0.7;
+    lump.receiveShadow = true;
+    lump.castShadow = true;
+
+    snowDrift.add(lump);
+  });
+
+  const centerSnow = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 40, 28),
+    snowDriftMaterial
+  );
+
+  centerSnow.position.set(0, 0.035, 0);
+  centerSnow.scale.set(0.85, 0.12, 0.85);
+  centerSnow.receiveShadow = true;
+  centerSnow.castShadow = true;
+  snowDrift.add(centerSnow);
+
+  world.add(snowDrift);
+
+  /* СНЕЖНЫЙ ВАЛИК ВОКРУГ ПОДАРКА */
+
+  const giftSnowMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xeaf3fa,
+    roughness: 0.94,
+    metalness: 0,
+    clearcoat: 0.28,
+    clearcoatRoughness: 0.65,
+    sheen: 0.35,
+    sheenColor: new THREE.Color(0xc9e4f5),
+    sheenRoughness: 0.8
+  });
+
+  const giftSnowBank = new THREE.Group();
+
+  const giftSnowFront = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 48, 32),
+    giftSnowMaterial
+  );
+
+  giftSnowFront.position.set(1.35, 0.13, 1.43);
+  giftSnowFront.scale.set(0.78, 0.19, 0.22);
+  giftSnowFront.castShadow = true;
+  giftSnowFront.receiveShadow = true;
+  giftSnowBank.add(giftSnowFront);
+
+  const giftSnowSideLeft = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 32, 24),
+    giftSnowMaterial
+  );
+
+  giftSnowSideLeft.position.set(0.82, 0.10, 1.35);
+  giftSnowSideLeft.scale.set(0.32, 0.13, 0.24);
+  giftSnowBank.add(giftSnowSideLeft);
+
+  const giftSnowSideRight = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 32, 24),
+    giftSnowMaterial
+  );
+
+  giftSnowSideRight.position.set(1.88, 0.11, 1.34);
+  giftSnowSideRight.scale.set(0.32, 0.15, 0.23);
+  giftSnowBank.add(giftSnowSideRight);
+
+  world.add(giftSnowBank);
+
+  /* СТВОЛ */
+
+  const trunkMat = new THREE.MeshStandardMaterial({
+    color: 0x553018,
+    roughness: 0.96
+  });
+
+  const trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.19, 0.29, 1.25, 12),
+    trunkMat
+  );
+
+  trunk.position.y = 0.58;
+  trunk.castShadow = true;
+  trunk.receiveShadow = true;
+  world.add(trunk);
+  const branchMaterials = [
+    new THREE.MeshStandardMaterial({ color: 0x174b27, roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ color: 0x205a30, roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ color: 0x0d3e20, roughness: 0.92 }),
+    new THREE.MeshStandardMaterial({ color: 0x28683a, roughness: 0.88 })
+  ];
+
+  const needleMaterials = [
+    new THREE.MeshStandardMaterial({ color: 0x0b4824, roughness: 0.84 }),
+    new THREE.MeshStandardMaterial({ color: 0x12612f, roughness: 0.82 }),
+    new THREE.MeshStandardMaterial({ color: 0x1c7139, roughness: 0.82 }),
+    new THREE.MeshStandardMaterial({ color: 0x267d42, roughness: 0.8 }),
+    new THREE.MeshStandardMaterial({ color: 0x07391c, roughness: 0.9 })
+  ];
+
+  const upVector = new THREE.Vector3(0, 1, 0);
+  const tempObject = new THREE.Object3D();
+  const tempColor = new THREE.Color();
+
+  function putCylinder(mesh, index, start, end, radius, scaleFactor = 1) {
+
+    const a = new THREE.Vector3(start.x, start.y, start.z);
+    const b = new THREE.Vector3(end.x, end.y, end.z);
+    const direction = new THREE.Vector3().subVectors(b, a);
+    const length = direction.length();
+
+    tempObject.position.copy(a).add(b).multiplyScalar(0.5);
+    tempObject.quaternion.setFromUnitVectors(upVector, direction.normalize());
+    tempObject.scale.set(radius * scaleFactor, length, radius * scaleFactor);
+    tempObject.updateMatrix();
+
+    mesh.setMatrixAt(index, tempObject.matrix);
+  }
+
+  /* ГУСТЫЕ ВЕТКИ И ХВОЯ */
+
+  const mainBranchGeometry = new THREE.CylinderGeometry(0.45, 1, 1, 7, 1);
+  const twigGeometry = new THREE.CylinderGeometry(0.55, 1, 1, 5, 1);
+  const needleGeometry = new THREE.ConeGeometry(0.028, 0.19, 5, 1);
+
+  const mainBranchCapacity = 280;
+  const twigCapacity = 1500;
+  const needleCapacity = 10000;
+
+  const mainBranches = new THREE.InstancedMesh(
+    mainBranchGeometry, branchMaterials[0], mainBranchCapacity
+  );
+
+  const twigs = new THREE.InstancedMesh(
+    twigGeometry, branchMaterials[1], twigCapacity
+  );
+
+  const needles = new THREE.InstancedMesh(
+    needleGeometry, needleMaterials[0], needleCapacity
+  );
+
+  mainBranches.castShadow = true;
+  mainBranches.receiveShadow = true;
+  twigs.castShadow = true;
+  twigs.receiveShadow = true;
+  needles.castShadow = true;
+
+  let mainIndex = 0;
+  let twigIndex = 0;
+  let needleIndex = 0;
+
+  const treeHeight = 6.3;
+  const tierCount = 15;
+  const branchesPerTier = 18;
+
+  function treeRadiusAt(y) {
+    return 1.98 * Math.pow(Math.max(0, 1 - y / treeHeight), 0.92);
+  }
+
+  for (let tier = 0; tier < tierCount; tier++) {
+
+    const y = 0.82 + tier * 0.375;
+    const fraction = y / treeHeight;
+    const outerRadius = treeRadiusAt(y) + 0.035;
+    const tierOffset = tier * 0.19;
+
+    for (let j = 0; j < branchesPerTier; j++) {
+
+      const angle = (j / branchesPerTier) * Math.PI * 2 + tierOffset;
+
+      const radial = new THREE.Vector3(
+        Math.cos(angle), 0, Math.sin(angle)
+      );
+
+      const tangent = new THREE.Vector3(
+        -Math.sin(angle), 0, Math.cos(angle)
+      );
+
+      const lengthVariation = 0.84 + Math.random() * 0.24;
+      const branchLength = outerRadius * lengthVariation;
+
+      const start = {
+        x: radial.x * 0.08,
+        y: y + 0.05,
+        z: radial.z * 0.08
+      };
+
+      const end = {
+        x: radial.x * branchLength,
+        y: y - 0.28 - Math.random() * 0.12,
+        z: radial.z * branchLength
+      };
+
+      putCylinder(
+        mainBranches, mainIndex++, start, end,
+        Math.max(0.025, 0.075 * (1 - fraction * 0.55))
+      );
+
+      for (let k = 0; k < 5; k++) {
+
+        const t = 0.28 + k * 0.135;
+
+        const base = {
+          x: start.x + (end.x - start.x) * t,
+          y: start.y + (end.y - start.y) * t,
+          z: start.z + (end.z - start.z) * t
+        };
+
+        const side = k % 2 === 0 ? 1 : -1;
+        const sprigLength =
+          (0.27 + Math.random() * 0.16) * (1 - fraction * 0.3);
+
+        const direction = new THREE.Vector3(
+          radial.x * 0.72 + tangent.x * side * 0.62,
+          -0.35 - Math.random() * 0.18,
+          radial.z * 0.72 + tangent.z * side * 0.62
+        ).normalize();
+
+        const tip = {
+          x: base.x + direction.x * sprigLength,
+          y: base.y + direction.y * sprigLength,
+          z: base.z + direction.z * sprigLength
+        };
+
+        putCylinder(twigs, twigIndex++, base, tip, 0.018);
+
+        for (let n = 0; n < 7; n++) {
+
+          const nt = 0.18 + n * 0.105;
+
+          const center = new THREE.Vector3(
+            base.x + (tip.x - base.x) * nt,
+            base.y + (tip.y - base.y) * nt,
+            base.z + (tip.z - base.z) * nt
+          );
+
+          for (let sideNeedle = 0; sideNeedle < 3; sideNeedle++) {
+
+            if (needleIndex >= needleCapacity) break;
+
+            const around =
+              (sideNeedle / 3) * Math.PI * 2 + Math.random() * 0.5;
+
+            const outward = new THREE.Vector3(
+              radial.x * 0.65 + Math.cos(around) * 0.6,
+              -0.35 + Math.sin(around) * 0.22,
+              radial.z * 0.65 + Math.sin(around) * 0.6
+            ).normalize();
+
+            const needleLength = 0.13 + Math.random() * 0.12;
+
+            putCylinder(
+              needles,
+              needleIndex++,
+              { x: center.x, y: center.y, z: center.z },
+              {
+                x: center.x + outward.x * needleLength,
+                y: center.y + outward.y * needleLength,
+                z: center.z + outward.z * needleLength
+              },
+              0.017
+            );
+          }
+        }
+      }
+    }
+  }
+
+  mainBranches.count = mainIndex;
+  twigs.count = twigIndex;
+  needles.count = needleIndex;
+
+  mainBranches.instanceMatrix.needsUpdate = true;
+  twigs.instanceMatrix.needsUpdate = true;
+  needles.instanceMatrix.needsUpdate = true;
+
+  world.add(mainBranches);
+  world.add(twigs);
+  world.add(needles);
+
+  /* ДОПОЛНИТЕЛЬНАЯ ХВОЯ ПО ПОВЕРХНОСТИ */
+
+  const extraNeedleCount = 1800;
+
+  const extraNeedles = new THREE.InstancedMesh(
+    new THREE.ConeGeometry(0.022, 0.17, 5),
+    needleMaterials[1],
+    extraNeedleCount
+  );
+
+  for (let i = 0; i < extraNeedleCount; i++) {
+
+    const y = 0.85 + Math.random() * 5.35;
+    const radius = treeRadiusAt(y);
+    const angle = Math.random() * Math.PI * 2;
+    const r = radius * (0.78 + Math.random() * 0.25);
+
+    const x = Math.cos(angle) * r;
+    const z = Math.sin(angle) * r;
+
+    const direction = new THREE.Vector3(
+      Math.cos(angle) * 0.75 + (Math.random() - 0.5) * 0.5,
+      -0.55 + Math.random() * 0.3,
+      Math.sin(angle) * 0.75 + (Math.random() - 0.5) * 0.5
+    ).normalize();
+
+    tempObject.position.set(x, y, z);
+    tempObject.quaternion.setFromUnitVectors(upVector, direction);
+    tempObject.rotateY(Math.random() * Math.PI * 2);
+
+    const size = 0.6 + Math.random() * 0.7;
+    tempObject.scale.set(size, size, size);
+    tempObject.updateMatrix();
+
+    extraNeedles.setMatrixAt(i, tempObject.matrix);
+
+    tempColor.setHex(
+      needleMaterials[Math.floor(Math.random() * needleMaterials.length)].color.getHex()
+    );
+
+    extraNeedles.setColorAt(i, tempColor);
+  }
+
+  extraNeedles.castShadow = true;
+  extraNeedles.instanceMatrix.needsUpdate = true;
+  world.add(extraNeedles);
+
+  /* СТВОЛ ВЕРХУШКИ */
+
+  const topStem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.035, 0.07, 0.48, 8),
+    trunkMat
+  );
+
+  topStem.position.set(0, 6.12, 0);
+  topStem.rotation.z = -0.08;
+  world.add(topStem);
+
+  /* ЗОЛОТАЯ ОБЪЁМНАЯ ЗВЕЗДА */
+
+  const starGroup = new THREE.Group();
+
+  const goldStarMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xffd36a,
+    metalness: 0.88,
+    roughness: 0.2,
+    emissive: 0x8d510d,
+    emissiveIntensity: 0.38,
+    clearcoat: 1,
+    clearcoatRoughness: 0.12
+  });
+
+  const brightGoldMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xffefb0,
+    metalness: 0.82,
+    roughness: 0.16,
+    emissive: 0x9d6b19,
+    emissiveIntensity: 0.25,
+    clearcoat: 1
+  });
+
+  function addGoldTube(parent, points, radius, material, segments = 32) {
+
+    const curve = new THREE.CatmullRomCurve3(
+      points.map(p => new THREE.Vector3(p[0], p[1], p[2]))
+    );
+
+    const mesh = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, segments, radius, 8, false),
+      material
+    );
+
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+
+    return mesh;
+  }
+
+  for (let i = 0; i < 5; i++) {
+
+    const angle = Math.PI / 2 + i * Math.PI * 2 / 5;
+
+    const tipX = Math.cos(angle) * 0.55;
+    const tipY = Math.sin(angle) * 0.55;
+
+    const sideAngle = angle + Math.PI / 2;
+
+    const sideX = Math.cos(sideAngle);
+    const sideY = Math.sin(sideAngle);
+
+    const left = [
+      Math.cos(angle) * 0.13 - sideX * 0.075,
+      Math.sin(angle) * 0.13 - sideY * 0.075,
+      0
+    ];
+
+    const right = [
+      Math.cos(angle) * 0.13 + sideX * 0.075,
+      Math.sin(angle) * 0.13 + sideY * 0.075,
+      0
+    ];
+
+    const tip = [tipX, tipY, 0];
+
+    addGoldTube(starGroup, [
+      left,
+      [
+        Math.cos(angle) * 0.30 - sideX * 0.055,
+        Math.sin(angle) * 0.30 - sideY * 0.055,
+        0.015
+      ],
+      [tipX * 0.83, tipY * 0.83, 0.025],
+      tip
+    ], 0.025, goldStarMaterial, 28);
+
+    addGoldTube(starGroup, [
+      right,
+      [
+        Math.cos(angle) * 0.30 + sideX * 0.055,
+        Math.sin(angle) * 0.30 + sideY * 0.055,
+        0.015
+      ],
+      [tipX * 0.83, tipY * 0.83, 0.025],
+      tip
+    ], 0.025, brightGoldMaterial, 28);
+
+    addGoldTube(starGroup, [
+      [
+        Math.cos(angle) * 0.13 - sideX * 0.075,
+        Math.sin(angle) * 0.13 - sideY * 0.075,
+        0
+      ],
+      [
+        Math.cos(angle) * 0.29,
+        Math.sin(angle) * 0.29,
+        -0.035
+      ],
+      [
+        Math.cos(angle) * 0.44,
+        Math.sin(angle) * 0.44,
+        -0.02
+      ]
+    ], 0.012, goldStarMaterial, 22);
+  }
+
+  /* ВНУТРЕННИЙ КОНТУР ЗВЕЗДЫ */
+
+  const innerStarPoints = [];
+
+  for (let i = 0; i < 10; i++) {
+
+    const radius = i % 2 === 0 ? 0.19 : 0.105;
+    const angle = Math.PI / 2 + i * Math.PI / 5;
+
+    innerStarPoints.push([
+      Math.cos(angle) * radius,
+      Math.sin(angle) * radius,
+      0.045
+    ]);
+  }
+
+  innerStarPoints.push(innerStarPoints[0]);
+
+  addGoldTube(
+    starGroup,
+    innerStarPoints,
+    0.018,
+    brightGoldMaterial,
+    50
+  );
+
+  const starCenter = new THREE.Mesh(
+    new THREE.SphereGeometry(0.105, 24, 20),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xffe6a0,
+      metalness: 0.9,
+      roughness: 0.12,
+      emissive: 0xffbd42,
+      emissiveIntensity: 0.8,
+      clearcoat: 1
+    })
+  );
+
+  starCenter.position.z = 0.065;
+  starCenter.scale.set(1, 1, 0.45);
+  starGroup.add(starCenter);
+
+  for (let i = 0; i < 5; i++) {
+
+    const angle = Math.PI / 2 + i * Math.PI * 2 / 5;
+
+    const tip = new THREE.Mesh(
+      new THREE.SphereGeometry(0.035, 16, 12),
+      brightGoldMaterial
+    );
+
+    tip.position.set(
+      Math.cos(angle) * 0.55,
+      Math.sin(angle) * 0.55,
+      0
+    );
+
+    starGroup.add(tip);
+  }
+
+  const starHolder = new THREE.Mesh(
+    new THREE.ConeGeometry(0.105, 0.48, 16, 1, true),
+    goldStarMaterial
+  );
+
+  starHolder.position.set(0, -0.35, 0);
+  starHolder.rotation.z = Math.PI;
+  starGroup.add(starHolder);
+
+  const holderRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.095, 0.018, 8, 24),
+    brightGoldMaterial
+  );
+
+  holderRing.position.y = -0.12;
+  starGroup.add(holderRing);
+
+  starGroup.position.set(0, 6.75, 0);
+  starGroup.rotation.z = 0.04;
+  world.add(starGroup);
+
+  const starLight = new THREE.PointLight(0xffcf58, 24, 5, 2);
+  starLight.position.set(0, 6.65, 0.4);
+  world.add(starLight);
+
+  /* ГИРЛЯНДА — ПРОВОЛОКА ПО СПИРАЛИ */
+
+  const garlandPoints = [];
+
+  for (let i = 0; i <= 360; i++) {
+
+    const t = i / 360;
+    const y = 5.9 - t * 4.45;
+    const radius = treeRadiusAt(y) + 0.015;
+    const angle = t * Math.PI * 2 * 5.3;
+
+    garlandPoints.push(
+      new THREE.Vector3(
+        Math.cos(angle) * radius,
+        y,
+        Math.sin(angle) * radius
+      )
+    );
+  }
+
+  const garlandCurve = new THREE.CatmullRomCurve3(garlandPoints);
+
+  const garlandWire = new THREE.Mesh(
+    new THREE.TubeGeometry(garlandCurve, 420, 0.012, 7, false),
+    new THREE.MeshStandardMaterial({
+      color: 0xc79a3d,
+      metalness: 0.5,
+      roughness: 0.4
+    })
+  );
+
+  world.add(garlandWire);
+
+  /* НЕЗАМЕТНЫЕ КРЕПЛЕНИЯ ПРОВОДА К ВЕТКАМ */
+
+  const garlandClipsMaterial = new THREE.MeshStandardMaterial({
+    color: 0x24472a,
+    roughness: 0.8
+  });
+
+  const garlandClips = new THREE.Group();
+
+  for (let i = 8; i < garlandPoints.length; i += 10) {
+
+    const point = garlandPoints[i];
+
+    const angle = Math.atan2(point.z, point.x);
+
+    const inward = new THREE.Vector3(
+      -Math.cos(angle),
+      0,
+      -Math.sin(angle)
+    );
+
+    const start = point.clone();
+    const end = point.clone().addScaledVector(inward, 0.13);
+
+    const curve = new THREE.CatmullRomCurve3([
+      start,
+      start.clone().addScaledVector(inward, 0.045),
+      start.clone().addScaledVector(inward, 0.09),
+      end
+    ]);
+
+    const clip = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 10, 0.012, 6, false),
+      garlandClipsMaterial
+    );
+
+    garlandClips.add(clip);
+  }
+
+  world.add(garlandClips);
+
+  /* РЕАЛИСТИЧНЫЕ ОБЪЁМНЫЕ ЛАМПОЧКИ */
+
+  const bulbColors = [
+    0xffc928,
+    0xfff0c2,
+    0xff963b,
+    0xffe5a0,
+    0xff514c,
+    0x63d7ff,
+    0x77e88b
+  ];
+
+  const bulbMaterials = bulbColors.map(color => {
+
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      emissive: color,
+      emissiveIntensity: 1.8,
+      roughness: 0.12,
+      metalness: 0.05,
+      clearcoat: 1,
+      clearcoatRoughness: 0.04,
+      transparent: false
+    });
+  });
+
+  const bulbGlassGeometry = new THREE.SphereGeometry(0.065, 20, 16);
+  const bulbBaseGeometry = new THREE.CylinderGeometry(0.025, 0.031, 0.055, 12);
+  const bulbCollarGeometry = new THREE.CylinderGeometry(0.033, 0.033, 0.012, 12);
+  const bulbTipGeometry = new THREE.SphereGeometry(0.012, 10, 8);
+
+  const bulbMetalMaterial = new THREE.MeshStandardMaterial({
+    color: 0xc9b58b,
+    metalness: 0.92,
+    roughness: 0.22
+  });
+
+  const bulbContactMaterial = new THREE.MeshStandardMaterial({
+    color: 0x51422e,
+    metalness: 0.85,
+    roughness: 0.3
+  });
+
+  for (let i = 4; i < garlandPoints.length; i += 5) {
+
+    const colorIndex = Math.floor(i / 5) % bulbColors.length;
+    const colorHex = bulbColors[colorIndex];
+
+    const point = garlandPoints[i];
+
+    const angle = Math.atan2(point.z, point.x);
+
+    const outward = new THREE.Vector3(
+      Math.cos(angle),
+      0,
+      Math.sin(angle)
+    );
+
+    const bulbGroup = new THREE.Group();
+
+    bulbGroup.position.copy(point);
+    bulbGroup.position.addScaledVector(outward, 0.005);
+
+    const glass = new THREE.Mesh(
+      bulbGlassGeometry,
+      bulbMaterials[colorIndex]
+    );
+
+    glass.scale.set(0.88, 1.12, 0.88);
+    glass.position.y = -0.065;
+    bulbGroup.add(glass);
+
+    const base = new THREE.Mesh(
+      bulbBaseGeometry,
+      bulbMetalMaterial
+    );
+
+    base.position.y = 0.012;
+    bulbGroup.add(base);
+
+    const collar = new THREE.Mesh(
+      bulbCollarGeometry,
+      bulbMetalMaterial
+    );
+
+    collar.position.y = -0.014;
+    bulbGroup.add(collar);
+
+    const contact = new THREE.Mesh(
+      bulbTipGeometry,
+      bulbContactMaterial
+    );
+
+    contact.position.y = 0.042;
+    bulbGroup.add(contact);
+
+    for (let ringIndex = 0; ringIndex < 2; ringIndex++) {
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.027, 0.003, 5, 12),
+        bulbContactMaterial
+      );
+
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = -0.005 + ringIndex * 0.018;
+      bulbGroup.add(ring);
+    }
+
+    bulbGroup.rotation.z = -0.12;
+    bulbGroup.rotation.x = -outward.z * 0.18;
+    bulbGroup.rotation.z += outward.x * 0.08;
+
+    world.add(bulbGroup);
+
+    if (i % 15 === 4) {
+
+      const bulbLight = new THREE.PointLight(
+        colorHex,
+        2.4,
+        1.65,
+        2
+      );
+
+      bulbLight.position.copy(bulbGroup.position);
+      bulbLight.position.y -= 0.055;
+      world.add(bulbLight);
+    }
+  }
+
+  /* ЁЛОЧНЫЕ ИГРУШКИ */
+
+  const ornamentColors = [
+    0xc9002e,
+    0xe5b32f,
+    0x087eb8,
+    0xe9e5d7,
+    0x8d1538,
+    0xf1c85c
+  ];
+
+  const ornamentLayout = [
+    { y: 4.85, angle: 0.55, size: 1.05 },
+    { y: 4.35, angle: 2.35, size: 0.92 },
+    { y: 3.95, angle: 1.05, size: 1.12 },
+    { y: 3.50, angle: 3.15, size: 0.95 },
+    { y: 3.05, angle: 0.35, size: 1.08 },
+    { y: 2.75, angle: 2.05, size: 0.92 },
+    { y: 2.30, angle: 5.75, size: 1.12 },
+    { y: 1.95, angle: 3.65, size: 1.0 },
+    { y: 1.55, angle: 1.25, size: 1.12 },
+    { y: 5.15, angle: 4.05, size: 0.9 },
+    { y: 3.25, angle: 4.85, size: 1.05 },
+    { y: 4.00, angle: 5.35, size: 0.92 }
+  ];
+
+  const ornamentGold = new THREE.MeshPhysicalMaterial({
+    color: 0xe9c477,
+    metalness: 0.88,
+    roughness: 0.2,
+    clearcoat: 1
+  });
+
+  const ornamentSilver = new THREE.MeshStandardMaterial({
+    color: 0xe9e5d9,
+    metalness: 0.8,
+    roughness: 0.24
+  });
+
+  const ornamentDarkGold = new THREE.MeshStandardMaterial({
+    color: 0x8c6426,
+    metalness: 0.85,
+    roughness: 0.28
+  });
+
+  const ornamentHookMaterial = new THREE.MeshStandardMaterial({
+    color: 0xe9d5a4,
+    metalness: 0.9,
+    roughness: 0.2
+  });
+
+  const ornamentStringMaterial = new THREE.MeshStandardMaterial({
+    color: 0xcbbd9e,
+    metalness: 0.35,
+    roughness: 0.5
+  });
+
+  ornamentLayout.forEach((item, i) => {
+
+    const y = item.y;
+    const angle = item.angle;
+    const size = item.size;
+
+    const radial = new THREE.Vector3(
+      Math.cos(angle),
+      0,
+      Math.sin(angle)
+    );
+
+    const surfaceRadius = treeRadiusAt(y);
+
+    const group = new THREE.Group();
+
+    group.position.set(
+      radial.x * (surfaceRadius - 0.055),
+      y,
+      radial.z * (surfaceRadius - 0.055)
+    );
+
+    group.rotation.y = Math.PI / 2 - angle;
+
+    const colorHex = ornamentColors[i % ornamentColors.length];
+
+    const ballMaterial = new THREE.MeshPhysicalMaterial({
+      color: colorHex,
+      metalness: 0.48,
+      roughness: 0.085,
+      clearcoat: 1,
+      clearcoatRoughness: 0.025,
+      emissive: colorHex,
+      emissiveIntensity: 0.035
+    });
+
+    const ballRadius = 0.125 * size;
+
+    const ball = new THREE.Mesh(
+      new THREE.SphereGeometry(ballRadius, 40, 32),
+      ballMaterial
+    );
+
+    ball.castShadow = true;
+    ball.receiveShadow = true;
+    group.add(ball);
+
+    const cap = new THREE.Mesh(
+      new THREE.CylinderGeometry(
+        ballRadius * 0.28,
+        ballRadius * 0.39,
+        0.045 * size,
+        16
+      ),
+      ornamentGold
+    );
+
+    cap.position.y = ballRadius * 0.94;
+    cap.castShadow = true;
+    group.add(cap);
+
+    const capRing = new THREE.Mesh(
+      new THREE.TorusGeometry(
+        ballRadius * 0.31,
+        0.006 * size,
+        8,
+        20
+      ),
+      ornamentSilver
+    );
+
+    capRing.rotation.x = Math.PI / 2;
+    capRing.position.y = ballRadius * 1.02;
+    group.add(capRing);
+
+    const hanger = new THREE.Mesh(
+      new THREE.TorusGeometry(
+        0.026 * size,
+        0.006 * size,
+        8,
+        20
+      ),
+      ornamentGold
+    );
+
+    hanger.position.y = ballRadius + 0.055 * size;
+    group.add(hanger);
+
+    const hookCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, ballRadius + 0.065, 0),
+      new THREE.Vector3(0, ballRadius + 0.14, -0.035),
+      new THREE.Vector3(0, ballRadius + 0.19, -0.09),
+      new THREE.Vector3(0, ballRadius + 0.17, -0.16),
+      new THREE.Vector3(0, ballRadius + 0.12, -0.19)
+    ]);
+
+    const hook = new THREE.Mesh(
+      new THREE.TubeGeometry(
+        hookCurve,
+        24,
+        0.009 * size,
+        8,
+        false
+      ),
+      ornamentHookMaterial
+    );
+
+    group.add(hook);
+
+    const attachment = new THREE.Mesh(
+      new THREE.SphereGeometry(0.025 * size, 12, 10),
+      ornamentDarkGold
+    );
+
+    attachment.position.set(
+      0,
+      ballRadius + 0.12,
+      -0.19
+    );
+
+    group.add(attachment);
+
+    const stringCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, ballRadius + 0.17, -0.19),
+      new THREE.Vector3(0.012, ballRadius + 0.23, -0.22),
+      new THREE.Vector3(0.015, ballRadius + 0.28, -0.24)
+    ]);
+
+    const string = new THREE.Mesh(
+      new THREE.TubeGeometry(
+        stringCurve,
+        16,
+        0.006 * size,
+        6,
+        false
+      ),
+      ornamentStringMaterial
+    );
+
+    group.add(string);
+
+    const knot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.018 * size, 12, 10),
+      ornamentGold
+    );
+
+    knot.position.set(
+      0,
+      ballRadius + 0.17,
+      -0.19
+    );
+
+    group.add(knot);
+
+    const highlight = new THREE.Mesh(
+      new THREE.SphereGeometry(0.018 * size, 12, 10),
+      new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.7
+      })
+    );
+
+    highlight.position.set(
+      -ballRadius * 0.32,
+      ballRadius * 0.35,
+      ballRadius * 0.82
+    );
+
+    highlight.scale.set(0.7, 1.5, 0.35);
+    group.add(highlight);
+
+    const ornamentLight = new THREE.PointLight(
+      colorHex,
+      0.45,
+      0.65,
+      2
+    );
+
+    ornamentLight.position.set(0, 0, 0.12);
+    group.add(ornamentLight);
+
+    world.add(group);
+  });
+  /* СНЕГ ВОКРУГ ЁЛКИ */
+
+  const snowCount = 1100;
+  const snowGeometry = new THREE.BufferGeometry();
+  const snowPositions = new Float32Array(snowCount * 3);
+  const snowSpeeds = new Float32Array(snowCount);
+
+  for (let i = 0; i < snowCount; i++) {
+    snowPositions[i * 3] = (Math.random() - 0.5) * 10;
+    snowPositions[i * 3 + 1] = Math.random() * 8;
+    snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+    snowSpeeds[i] = 0.35 + Math.random() * 0.8;
+  }
+
+  snowGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(snowPositions, 3)
+  );
+
+  const snowMaterial = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.045,
+    transparent: true,
+    opacity: 0.82,
+    depthWrite: false,
+    sizeAttenuation: true
+  });
+
+  const snow = new THREE.Points(snowGeometry, snowMaterial);
+  scene.add(snow);
+
+  /* =====================================================
+     ПОДАРОК
+  ===================================================== */
+
+  const giftGroup = new THREE.Group();
+
+  const giftBoxMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x9f0925,
+    roughness: 0.27,
+    metalness: 0.12,
+    clearcoat: 0.8
+  });
+
+  const giftLidMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xc51b37,
+    roughness: 0.22,
+    metalness: 0.16,
+    clearcoat: 1
+  });
+
+  const ribbonMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xe9bd62,
+    metalness: 0.32,
+    roughness: 0.26,
+    clearcoat: 1,
+    clearcoatRoughness: 0.16,
+    sheen: 0.8,
+    sheenColor: new THREE.Color(0xffe6a5),
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 1,
+    depthWrite: false
+  });
+
+  const bowMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xf1c96c,
+    metalness: 0.22,
+    roughness: 0.23,
+    clearcoat: 1,
+    clearcoatRoughness: 0.13,
+    sheen: 1,
+    sheenColor: new THREE.Color(0xffedbd),
+    sheenRoughness: 0.22,
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 1,
+    depthWrite: false
+  });
+
+  const bowHighlightMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xffe7a5,
+    metalness: 0.35,
+    roughness: 0.2,
+    clearcoat: 1,
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 1,
+    depthWrite: false
+  });
+
+  /*
+     ОТДЕЛЬНАЯ ГРУППА ЛЕНТ И БАНТА.
+     При открытии подарка она плавно исчезнет.
+  */
+
+  const giftDecorations = new THREE.Group();
+  giftGroup.add(giftDecorations);
+
+  /* =====================================================
+     ОТКРЫТАЯ КОРОБКА
+  ===================================================== */
+
+  const giftBox = new THREE.Group();
+
+  const giftInnerMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x520718,
+    roughness: 0.48,
+    metalness: 0.08,
+    clearcoat: 0.35
+  });
+
+  function addGiftWall(geometry, position, material = giftBoxMaterial) {
+
+    const mesh = new THREE.Mesh(geometry, material);
+
+    mesh.position.set(
+      position[0],
+      position[1],
+      position[2]
+    );
+
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+
+    giftBox.add(mesh);
+
+    return mesh;
+  }
+
+  /* ДНО */
+
+  addGiftWall(
+    new THREE.BoxGeometry(1.05, 0.07, 0.88),
+    [0, 0.065, 0]
+  );
+
+  /* ПЕРЕДНЯЯ СТЕНКА */
+
+  addGiftWall(
+    new THREE.BoxGeometry(1.05, 0.64, 0.05),
+    [0, 0.42, 0.415]
+  );
+
+  /* ЗАДНЯЯ СТЕНКА */
+
+  addGiftWall(
+    new THREE.BoxGeometry(1.05, 0.64, 0.05),
+    [0, 0.42, -0.415]
+  );
+
+  /* ЛЕВАЯ СТЕНКА */
+
+  addGiftWall(
+    new THREE.BoxGeometry(0.05, 0.64, 0.88),
+    [-0.50, 0.42, 0]
+  );
+
+  /* ПРАВАЯ СТЕНКА */
+
+  addGiftWall(
+    new THREE.BoxGeometry(0.05, 0.64, 0.88),
+    [0.50, 0.42, 0]
+  );
+
+  /* ВНУТРЕННЯЯ ПОДКЛАДКА */
+
+  addGiftWall(
+    new THREE.BoxGeometry(0.96, 0.018, 0.79),
+    [0, 0.108, 0],
+    giftInnerMaterial
+  );
+
+  giftGroup.add(giftBox);
+
+  /* =====================================================
+     КРЫШКА НА ШАРНИРЕ
+  ===================================================== */
+
+  const lidPivot = new THREE.Group();
+
+  lidPivot.position.set(0, 0.91, -0.48);
+
+  giftGroup.add(lidPivot);
+
+  const giftLid = new THREE.Mesh(
+    new THREE.BoxGeometry(1.13, 0.16, 0.96),
+    giftLidMaterial
+  );
+
+  giftLid.position.set(0, -0.08, 0.48);
+
+  giftLid.castShadow = true;
+  giftLid.receiveShadow = true;
+
+  lidPivot.add(giftLid);
+
+  /* СВЕТ ВНУТРИ КОРОБКИ */
+
+  const giftInsideGlow = new THREE.PointLight(
+    0xffc66e,
+    0,
+    3,
+    2
+  );
+
+  giftInsideGlow.position.set(0, 0.48, 0);
+  giftGroup.add(giftInsideGlow);
+
+  /* =====================================================
+     ОБЁРТЫВАЮЩИЕ ЛЕНТЫ
+  ===================================================== */
+
+  function createWrapRibbon(points, width, widthAxis, segments = 180) {
+
+    const curvePoints = points.map(point =>
+      new THREE.Vector3(point[0], point[1], point[2])
+    );
+
+    const curve = new THREE.CatmullRomCurve3(
+      curvePoints,
+      true,
+      "centripetal",
+      0.35
+    );
+
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+
+    const sideAxis = widthAxis.clone().normalize();
+
+    for (let i = 0; i <= segments; i++) {
+
+      const t = i / segments;
+      const point = curve.getPoint(t);
+
+      const left = point.clone().addScaledVector(
+        sideAxis,
+        width / 2
+      );
+
+      const right = point.clone().addScaledVector(
+        sideAxis,
+        -width / 2
+      );
+
+      positions.push(
+        left.x, left.y, left.z,
+        right.x, right.y, right.z
+      );
+
+      uvs.push(t, 0, t, 1);
+
+      if (i < segments) {
+
+        const a = i * 2;
+
+        indices.push(
+          a, a + 1, a + 2,
+          a + 1, a + 3, a + 2
+        );
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(positions, 3)
+    );
+
+    geometry.setAttribute(
+      "uv",
+      new THREE.Float32BufferAttribute(uvs, 2)
+    );
+
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+
+    const ribbon = new THREE.Mesh(
+      geometry,
+      ribbonMaterial
+    );
+
+    ribbon.castShadow = true;
+    ribbon.receiveShadow = true;
+
+    giftDecorations.add(ribbon);
+
+    return ribbon;
+  }
+
+  /* ПЕРВАЯ ЛЕНТА: СПЕРЕДИ, СЗАДИ И ПОД ДНОМ */
+
+  createWrapRibbon([
+    [0, 0.39, 0.452],
+    [0, 0.70, 0.452],
+    [0, 0.765, 0.486],
+    [0, 0.875, 0.486],
+    [0, 0.923, 0.445],
+    [0, 0.923, 0.20],
+    [0, 0.923, 0],
+    [0, 0.923, -0.20],
+    [0, 0.923, -0.445],
+    [0, 0.875, -0.486],
+    [0, 0.765, -0.486],
+    [0, 0.70, -0.452],
+    [0, 0.39, -0.452],
+    [0, 0.06, -0.452],
+    [0, 0.012, -0.39],
+    [0, 0.012, 0],
+    [0, 0.012, 0.39],
+    [0, 0.06, 0.452]
+  ], 0.16, new THREE.Vector3(1, 0, 0), 220);
+
+  /* ВТОРАЯ ЛЕНТА: СЛЕВА, СПРАВА И ПОД ДНОМ */
+
+  createWrapRibbon([
+    [0.54, 0.39, 0],
+    [0.54, 0.70, 0],
+    [0.57, 0.765, 0],
+    [0.57, 0.875, 0],
+    [0.525, 0.932, 0],
+    [0.30, 0.932, 0],
+    [0, 0.932, 0],
+    [-0.30, 0.932, 0],
+    [-0.525, 0.932, 0],
+    [-0.57, 0.875, 0],
+    [-0.57, 0.765, 0],
+    [-0.54, 0.70, 0],
+    [-0.54, 0.39, 0],
+    [-0.54, 0.06, 0],
+    [-0.49, 0.012, 0],
+    [0, 0.012, 0],
+    [0.49, 0.012, 0],
+    [0.54, 0.06, 0]
+  ], 0.16, new THREE.Vector3(0, 0, 1), 220);
+
+  /* =====================================================
+     ФУНКЦИЯ СОЗДАНИЯ ШИРОКОЙ АТЛАСНОЙ ЛЕНТЫ БАНТА
+  ===================================================== */
+
+  function createSatinRibbonSurface(points, width, options = {}) {
+
+    const segments = options.segments || 150;
+    const acrossSegments = 12;
+    const closed = options.closed || false;
+
+    const curve = new THREE.CatmullRomCurve3(
+      points.map(p => new THREE.Vector3(p[0], p[1], p[2])),
+      closed,
+      "centripetal",
+      0.35
+    );
+
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+
+    const referenceAxis = options.referenceAxis ||
+      new THREE.Vector3(0, 1, 0);
+
+    const fixedAxis = options.widthAxis || null;
+
+    let previousSide = null;
+
+    for (let i = 0; i <= segments; i++) {
+
+      const t = i / segments;
+
+      const point = curve.getPoint(t);
+      const tangent = curve.getTangent(t).normalize();
+
+      let side;
+
+      if (fixedAxis) {
+
+        side = fixedAxis.clone();
+
+        side.addScaledVector(
+          tangent,
+          -fixedAxis.dot(tangent)
+        );
+
+      } else {
+
+        side = new THREE.Vector3().crossVectors(
+          tangent,
+          referenceAxis
+        );
+      }
+
+      if (side.lengthSq() < 0.0001) {
+
+        side = new THREE.Vector3().crossVectors(
+          tangent,
+          new THREE.Vector3(0, 0, 1)
+        );
+      }
+
+      side.normalize();
+
+      if (previousSide && side.dot(previousSide) < 0) {
+        side.negate();
+      }
+
+      previousSide = side.clone();
+
+      const normal = new THREE.Vector3()
+        .crossVectors(tangent, side)
+        .normalize();
+
+      let currentWidth = width;
+
+      if (options.taperStart && t < 0.12) {
+        currentWidth *= 0.75 + t / 0.12 * 0.25;
+      }
+
+      if (options.taperEnd && t > 0.88) {
+        currentWidth *= 1 - ((t - 0.88) / 0.12) * 0.15;
+      }
+
+      for (let j = 0; j <= acrossSegments; j++) {
+
+        const v = j / acrossSegments - 0.5;
+
+        const fold =
+          Math.sin(v * Math.PI * 4 + t * 5) * 0.006 +
+          Math.sin(v * Math.PI * 8 - t * 3) * 0.0025;
+
+        const offset = v * currentWidth;
+
+        const vertex = point.clone()
+          .addScaledVector(side, offset)
+          .addScaledVector(normal, fold);
+
+        if (options.endNotch && t > 0.94) {
+
+          const progress = (t - 0.94) / 0.06;
+
+          const centerNotch = Math.max(
+            0,
+            1 - Math.abs(v) / 0.20
+          );
+
+          vertex.addScaledVector(
+            tangent,
+            -options.endNotch * progress * centerNotch
+          );
+        }
+
+        positions.push(
+          vertex.x,
+          vertex.y,
+          vertex.z
+        );
+
+        uvs.push(t, j / acrossSegments);
+
+        if (i < segments && j < acrossSegments) {
+
+          const a = i * (acrossSegments + 1) + j;
+          const b = a + acrossSegments + 1;
+
+          indices.push(
+            a, b, a + 1,
+            b, b + 1, a + 1
+          );
+        }
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(positions, 3)
+    );
+
+    geometry.setAttribute(
+      "uv",
+      new THREE.Float32BufferAttribute(uvs, 2)
+    );
+
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+
+    const ribbon = new THREE.Mesh(
+      geometry,
+      options.material || bowMaterial
+    );
+
+    ribbon.castShadow = true;
+    ribbon.receiveShadow = true;
+
+    giftDecorations.add(ribbon);
+
+    return ribbon;
+  }
+
+  /* ЛЕВАЯ БОЛЬШАЯ ПЕТЛЯ */
+
+  createSatinRibbonSurface([
+    [-0.045, 1.055, 0.065],
+    [-0.19, 1.12, 0.18],
+    [-0.37, 1.21, 0.22],
+    [-0.50, 1.30, 0.13],
+    [-0.47, 1.39, -0.035],
+    [-0.30, 1.36, -0.17],
+    [-0.13, 1.23, -0.13],
+    [-0.055, 1.10, -0.045]
+  ], 0.19, {
+    closed: true,
+    segments: 180,
+    referenceAxis: new THREE.Vector3(0, 1, 0)
+  });
+
+  /* ПРАВАЯ БОЛЬШАЯ ПЕТЛЯ */
+
+  createSatinRibbonSurface([
+    [0.045, 1.055, 0.065],
+    [0.19, 1.12, 0.18],
+    [0.37, 1.21, 0.22],
+    [0.50, 1.30, 0.13],
+    [0.47, 1.39, -0.035],
+    [0.30, 1.36, -0.17],
+    [0.13, 1.23, -0.13],
+    [0.055, 1.10, -0.045]
+  ], 0.19, {
+    closed: true,
+    segments: 180,
+    referenceAxis: new THREE.Vector3(0, 1, 0)
+  });
+
+  /* СКЛАДКИ АТЛАСА */
+
+  const satinFoldMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xffdc8b,
+    metalness: 0.25,
+    roughness: 0.24,
+    clearcoat: 1,
+    transparent: true,
+    opacity: 0.72,
+    side: THREE.DoubleSide
+  });
+
+  createSatinRibbonSurface([
+    [-0.075, 1.085, 0.095],
+    [-0.19, 1.16, 0.20],
+    [-0.34, 1.25, 0.235],
+    [-0.43, 1.32, 0.15]
+  ], 0.012, {
+    segments: 70,
+    referenceAxis: new THREE.Vector3(0, 1, 0),
+    material: satinFoldMaterial
+  });
+
+  createSatinRibbonSurface([
+    [0.075, 1.085, 0.095],
+    [0.19, 1.16, 0.20],
+    [0.34, 1.25, 0.235],
+    [0.43, 1.32, 0.15]
+  ], 0.012, {
+    segments: 70,
+    referenceAxis: new THREE.Vector3(0, 1, 0),
+    material: satinFoldMaterial
+  });
+
+  /* ПЕРВЫЙ СВОБОДНЫЙ КОНЕЦ БАНТА */
+
+  createSatinRibbonSurface([
+    [-0.045, 1.065, 0.09],
+    [-0.10, 1.045, 0.20],
+    [-0.18, 1.015, 0.34],
+    [-0.25, 0.97, 0.465],
+    [-0.27, 0.90, 0.505],
+    [-0.28, 0.77, 0.505],
+    [-0.32, 0.63, 0.505],
+    [-0.36, 0.53, 0.505]
+  ], 0.20, {
+    segments: 150,
+    widthAxis: new THREE.Vector3(1, 0, 0),
+    endNotch: 0.055
+  });
+
+  /* ВТОРОЙ СВОБОДНЫЙ КОНЕЦ БАНТА */
+
+  createSatinRibbonSurface([
+    [0.045, 1.065, 0.075],
+    [0.15, 1.045, 0.17],
+    [0.31, 1.005, 0.29],
+    [0.46, 0.955, 0.385],
+    [0.555, 0.90, 0.385],
+    [0.565, 0.79, 0.38],
+    [0.565, 0.65, 0.34],
+    [0.565, 0.54, 0.29]
+  ], 0.20, {
+    segments: 150,
+    widthAxis: new THREE.Vector3(0, 0, 1),
+    endNotch: 0.055
+  });
+
+  /* ЦЕНТРАЛЬНЫЙ УЗЕЛ */
+
+  const knotMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xf1ca76,
+    metalness: 0.23,
+    roughness: 0.25,
+    clearcoat: 1,
+    clearcoatRoughness: 0.14,
+    sheen: 1,
+    sheenColor: new THREE.Color(0xffe6ad),
+    transparent: true,
+    opacity: 1
+  });
+
+  const bowCenter = new THREE.Mesh(
+    new THREE.SphereGeometry(0.075, 40, 32),
+    knotMaterial
+  );
+
+  bowCenter.position.set(0, 1.085, 0.075);
+  bowCenter.scale.set(1.35, 0.65, 0.85);
+  bowCenter.castShadow = true;
+  bowCenter.receiveShadow = true;
+
+  giftDecorations.add(bowCenter);
+
+  /* ПЕРЕХВАТЫВАЮЩАЯ ЛЕНТА УЗЛА */
+
+  createSatinRibbonSurface([
+    [-0.045, 1.075, 0.12],
+    [-0.025, 1.115, 0.16],
+    [0.025, 1.115, 0.16],
+    [0.045, 1.075, 0.12]
+  ], 0.055, {
+    segments: 45,
+    widthAxis: new THREE.Vector3(1, 0, 0),
+    material: knotMaterial
+  });
+
+  /* ПОДАРОК РАСПОЛОЖЕН КАК И РАНЬШЕ */
+
+  giftGroup.position.set(1.35, 0.14, 0.9);
+  giftGroup.rotation.y = -0.25;
+  world.add(giftGroup);
+
+  /* ТЕНЬ ПОД ПОДАРКОМ */
+
+  const giftShadow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.85, 40),
+    new THREE.MeshBasicMaterial({
+      color: 0x000000,
+      transparent: true,
+      opacity: 0.35
+    })
+  );
+
+  giftShadow.rotation.x = -Math.PI / 2;
+  giftShadow.position.set(1.35, 0.008, 0.9);
+  world.add(giftShadow);
+
+  /* БЛИКИ ВОЗЛЕ ЁЛКИ */
+
+  const sparklePoints = [];
+
+  for (let i = 0; i < 45; i++) {
+    const y = 0.5 + Math.random() * 5.8;
+    const angle = Math.random() * Math.PI * 2;
+    const radius = treeRadiusAt(y) + 0.25;
+
+    sparklePoints.push(new THREE.Vector3(
+      Math.cos(angle) * radius,
+      y,
+      Math.sin(angle) * radius
+    ));
+  }
+
+  const sparkleGeometry2 = new THREE.BufferGeometry().setFromPoints(
+    sparklePoints
+  );
+
+  const sparkleStars = new THREE.Points(
+    sparkleGeometry2,
+    new THREE.PointsMaterial({
+      color: 0xffe5a2,
+      size: 0.075,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false
+    })
+  );
+
+  world.add(sparkleStars);
+  /* =====================================================
+     АНИМАЦИЯ ОТКРЫТИЯ ПОДАРКА
+  ===================================================== */
+
+  let giftWasOpened = false;
+  let giftIsOpening = false;
+
+  const giftOpenDuration = 1250;
+
+  /* СОХРАНЯЕМ ИСХОДНУЮ ПРОЗРАЧНОСТЬ МАТЕРИАЛОВ ЛЕНТ */
+
+  const decorationMaterials = new Map();
+
+  giftDecorations.traverse(child => {
+
+    if (!child.isMesh) return;
+
+    const materials = Array.isArray(child.material)
+      ? child.material
+      : [child.material];
+
+    materials.forEach(material => {
+
+      if (!material || decorationMaterials.has(material)) return;
+
+      material.transparent = true;
+      material.depthWrite = false;
+
+      decorationMaterials.set(
+        material,
+        material.opacity === undefined ? 1 : material.opacity
+      );
+
+      material.needsUpdate = true;
+    });
+  });
+
+  function showGiftEnvelope() {
+    giftEnvelopeOverlay.classList.add("visible");
+    giftEnvelopeOverlay.setAttribute("aria-hidden", "false");
+  }
+
+  /* ОТКРЫТИЕ КОРОБКИ */
+
+  giftOpenPrompt.addEventListener("click", event => {
+
+    event.stopPropagation();
+
+    if (giftIsOpening) return;
+
+    if (giftWasOpened) {
+      showGiftEnvelope();
+      return;
+    }
+
+    giftIsOpening = true;
+
+    giftOpenPrompt.classList.add("opening");
+    giftOpenPrompt.disabled = true;
+
+    let animationStart = null;
+
+    function animateGiftOpening(timestamp) {
+
+      if (animationStart === null) {
+        animationStart = timestamp;
+      }
+
+      const progress = Math.min(
+        1,
+        (timestamp - animationStart) / giftOpenDuration
+      );
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      /* КРЫШКА ПОДНИМАЕТСЯ И ОТКИДЫВАЕТСЯ НАЗАД */
+
+      lidPivot.rotation.x = -1.72 * eased;
+      lidPivot.position.y = 0.91 + 0.035 * eased;
+
+      /* СВЕТ ВНУТРИ КОРОБКИ */
+
+      giftInsideGlow.intensity = 8 * eased;
+
+      /* ЛЕНТЫ И БАНТ ПЛАВНО ИСЧЕЗАЮТ */
+
+      decorationMaterials.forEach((initialOpacity, material) => {
+        material.opacity = initialOpacity * (1 - eased);
+      });
+
+      if (progress < 1) {
+
+        requestAnimationFrame(animateGiftOpening);
+
+      } else {
+
+        giftWasOpened = true;
+        giftIsOpening = false;
+        giftDecorations.visible = false;
+
+        giftOpenPrompt.textContent = "Открыть письмо ❤️";
+        giftOpenPrompt.classList.remove("opening");
+        giftOpenPrompt.disabled = false;
+
+        setTimeout(() => {
+          showGiftEnvelope();
+        }, 350);
+      }
+    }
+
+    requestAnimationFrame(animateGiftOpening);
+  });
+
+  /* =====================================================
+     АНИМАЦИЯ ОТКРЫТИЯ КОНВЕРТА
+  ===================================================== */
+
+  giftEnvelope.addEventListener("click", event => {
+
+    event.stopPropagation();
+
+    if (giftEnvelope.classList.contains("is-open")) return;
+
+    giftEnvelope.classList.add("is-open");
+
+    giftEnvelopeInstruction.textContent = "Твоё письмо ❤️";
+  });
+
+  /* ВОЗВРАЩЕНИЕ К ЁЛКЕ */
+
+  giftEnvelopeClose.addEventListener("click", event => {
+
+    event.stopPropagation();
+
+    giftEnvelopeOverlay.classList.remove("visible");
+    giftEnvelopeOverlay.setAttribute("aria-hidden", "true");
+
+    setTimeout(() => {
+
+      giftEnvelope.classList.remove("is-open");
+
+      giftEnvelopeInstruction.textContent =
+        "Нажми на конверт, чтобы открыть письмо";
+
+    }, 650);
+  });
+
+  /* =====================================================
+     УПРАВЛЕНИЕ ПОВОРОТОМ СЦЕНЫ
+  ===================================================== */
+
+  let dragging = false;
+  let previousX = 0;
+  let previousY = 0;
+  let targetRotationY = 0;
+  let targetRotationX = 0;
+
+  const sceneElement = host;
+
+  sceneElement.addEventListener("pointerdown", event => {
+
+    dragging = true;
+    previousX = event.clientX;
+    previousY = event.clientY;
+
+    if (sceneElement.setPointerCapture) {
+      sceneElement.setPointerCapture(event.pointerId);
+    }
+  });
+
+  sceneElement.addEventListener("pointermove", event => {
+
+    if (!dragging) return;
+
+    const dx = event.clientX - previousX;
+    const dy = event.clientY - previousY;
+
+    previousX = event.clientX;
+    previousY = event.clientY;
+
+    targetRotationY += dx * 0.008;
+    targetRotationX += dy * 0.003;
+
+    targetRotationX = Math.max(
+      -0.18,
+      Math.min(0.18, targetRotationX)
+    );
+  });
+
+  function stopDragging() {
+    dragging = false;
+  }
+
+  sceneElement.addEventListener("pointerup", stopDragging);
+  sceneElement.addEventListener("pointercancel", stopDragging);
+  sceneElement.addEventListener("lostpointercapture", stopDragging);
+
+  /* РАЗМЕР СЦЕНЫ */
+
+  function resizeScene() {
+
+    const width = host.clientWidth;
+    const height = host.clientHeight;
+
+    if (!width || !height) return;
+
+    renderer.setSize(width, height, false);
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+
+  const resizeObserver = new ResizeObserver(resizeScene);
+  resizeObserver.observe(host);
+  resizeScene();
+
+  /* =====================================================
+     АНИМАЦИЯ СЦЕНЫ
+  ===================================================== */
+
+  let animationFrame;
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+
+    animationFrame = requestAnimationFrame(animate);
+
+    const delta = Math.min(clock.getDelta(), 0.04);
+    const elapsed = clock.elapsedTime;
+
+    world.rotation.y +=
+      (targetRotationY - world.rotation.y) * 0.055;
+
+    world.rotation.x +=
+      (targetRotationX - world.rotation.x) * 0.055;
+
+    /* ПАДАЮЩИЙ СНЕГ */
+
+    const positions = snowGeometry.attributes.position.array;
+
+    for (let i = 0; i < snowCount; i++) {
+
+      positions[i * 3 + 1] -= snowSpeeds[i] * delta;
+
+      positions[i * 3] +=
+        Math.sin(elapsed * 0.8 + i) * delta * 0.12;
+
+      if (positions[i * 3 + 1] < -0.2) {
+
+        positions[i * 3 + 1] = 7.8;
+
+        positions[i * 3] =
+          (Math.random() - 0.5) * 10;
+
+        positions[i * 3 + 2] =
+          (Math.random() - 0.5) * 8;
+      }
+    }
+
+    snowGeometry.attributes.position.needsUpdate = true;
+
+    /* МЕРЦАНИЕ ЗВЕЗДЫ И ОСВЕЩЕНИЯ */
+
+    const pulse = 1 + Math.sin(elapsed * 2.2) * 0.035;
+
+    starGroup.scale.setScalar(pulse);
+
+    starLight.intensity =
+      22 + Math.sin(elapsed * 2.5) * 4;
+
+    warmLight.intensity =
+      23 + Math.sin(elapsed * 1.7) * 2;
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  newYear3D = {
+    renderer,
+    scene,
+    camera,
+    world,
+    resizeObserver,
+
+    stop() {
+      cancelAnimationFrame(animationFrame);
+      resizeObserver.disconnect();
+      renderer.dispose();
+    }
+  };
+}
+
+/* =========================================================
+   ПАРОЛЬ И ЭКРАНЫ
+========================================================= */
+
+const PASSWORD = "31102025";
+let enteredPassword = "";
+
+const lockScreen = document.getElementById("lockScreen");
+const homeScreen = document.getElementById("homeScreen");
+const monthScreen = document.getElementById("monthScreen");
+const newYearScreen = document.getElementById("newYearScreen");
+
+const dotsElement = document.getElementById("dots");
+const errorElement = document.getElementById("error");
+
+function createDots() {
+
+  dotsElement.innerHTML = "";
+
+  for (let i = 0; i < PASSWORD.length; i++) {
+
+    const dot = document.createElement("div");
+
+    dot.className = "dot" +
+      (i < enteredPassword.length ? " active" : "");
+
+    dotsElement.appendChild(dot);
+  }
+}
+
+createDots();
+
+function press(number) {
+
+  if (enteredPassword.length >= PASSWORD.length) return;
+
+  enteredPassword += String(number);
+  errorElement.textContent = "";
+
+  createDots();
+
+  if (enteredPassword.length === PASSWORD.length) {
+    setTimeout(checkPassword, 180);
+  }
+}
+
+function checkPassword() {
+
+  if (enteredPassword === PASSWORD) {
+
+    lockScreen.classList.add("hidden");
+    homeScreen.classList.remove("hidden");
+
+    enteredPassword = "";
+    createDots();
+
+  } else {
+
+    errorElement.textContent = "Неверный код-пароль";
+    enteredPassword = "";
+
+    createDots();
+
+    setTimeout(() => {
+      errorElement.textContent = "";
+    }, 1400);
+  }
+}
+
+/* =========================================================
+   МЕСЯЦЫ И ФОТОГРАФИИ
+========================================================= */
+
+const months = [
+  {
+    name: "Январь",
+    icon: "January.webp",
+    photos: [
+      "G_January1.webp",
+      "G_January2.webp",
+      "G_January3.webp",
+      "G_January4.webp",
+      "G_January5.webp"
+    ]
+  },
+  {
+    name: "Февраль",
+    icon: "February.webp",
+    photos: [
+      "K_February1.webp",
+      "K_February2.webp",
+      "K_February3.webp",
+      "K_February4.webp"
+    ]
+  },
+  {
+    name: "Март",
+    icon: "March.webp",
+    photos: [
+      "T_March1.webp",
+      "T_March2.webp",
+      "T_March3.webp",
+      "T_March4.webp",
+      "T_March5.webp",
+      "T_March6.webp",
+      "T_March7.webp",
+      "T_March8.webp"
+    ]
+  },
+  {
+    name: "Апрель",
+    icon: "April.webp",
+    photos: [
+      "R_April1.webp",
+      "R_April2.webp",
+      "R_April3.webp",
+      "R_April4.webp",
+      "R_April5.webp",
+      "R_April6.webp",
+      "R_April7.webp",
+      "R_April8.webp",
+      "R_April9.webp",
+      "R_April10.webp",
+      "R_April11.webp",
+      "R_April12.webp",
+      "R_April13.webp",
+      "R_April14.webp"
+    ]
+  },
+  {
+    name: "Май",
+    icon: "May.webp",
+    photos: [
+      "P_May1.webp",
+      "P_May2.webp",
+      "P_May3.webp",
+      "P_May4.webp",
+      "P_May5.webp",
+      "P_May6.webp",
+      "P_May7.webp",
+      "P_May8.webp",
+      "P_May9.webp",
+      "P_May10.webp"
+    ]
+  },
+  {
+    name: "Июнь",
+    icon: "June.webp",
+    photos: [
+      "F_June1.webp",
+      "F_June2.webp",
+      "F_June3.webp",
+      "F_June4.webp",
+      "F_June5.webp",
+      "F_June6.webp",
+      "F_June7.webp",
+      "F_June8.webp",
+      "F_June9.webp"
+    ]
+  },
+  {
+    name: "Июль",
+    icon: "July.webp",
+    photos: [
+      "B_July1.webp",
+      "B_July2.webp",
+      "B_July3.webp",
+      "B_July4.webp",
+      "B_July5.webp",
+      "B_July6.webp",
+      "B_July7.webp",
+      "B_July8webp.jpg",
+      "B_July9.webp",
+      "B_July10.webp",
+      "B_July11.webp",
+      "B_July12.webp"
+    ]
+  },
+  {
+    name: "Август",
+    icon: "August.webp",
+    photos: [
+      "N_August1.webp",
+      "N_August2.webp",
+      "N_August3.webp",
+      "N_August4.webp",
+      "N_August5.webp",
+      "N_August6.webp",
+      "N_August7.webp",
+      "N_August8.webp",
+      "N_August9.webp",
+      "N_August10.webp"
+    ]
+  },
+  {
+    name: "Сентябрь",
+    icon: "September.webp",
+    photos: [
+      "M_September1.webp",
+      "M_September2.webp",
+      "M_September3.webp",
+      "M_September4.webp",
+      "M_September5.webp",
+      "M_September6.webp"
+    ]
+  },
+  {
+    name: "Октябрь",
+    icon: "October.webp",
+    photos: [
+      "A_October1.webp",
+      "A_October2.webp",
+      "A_October3.webp",
+      "A_October4.webp",
+      "A_October6.webp",
+      "A_October7.webp",
+      "A_October8.webp"
+    ]
+  },
+  {
+    name: "Ноябрь",
+    icon: "November.webp",
+    photos: [
+      "O_November1.webp",
+      "O_November2.webp",
+      "O_November3.webp",
+      "O_November4.webp"
+    ]
+  },
+  {
+    name: "Декабрь",
+    icon: "December.webp",
+    photos: [
+      "Y_December1.webp",
+      "Y_December2.webp",
+      "Y_December3.webp",
+      "Y_December4.webp",
+      "Y_December5.webp",
+      "Y_December6.webp",
+      "Y_December7.webp",
+      "Y_December8.webp"
+    ]
+  }
+];
+
+/* =========================================================
+   ГЛАВНЫЙ ЭКРАН
+========================================================= */
+
+const appsElement = document.getElementById("apps");
+
+months.forEach((month, index) => {
+
+  const app = document.createElement("div");
+
+  app.className = "app";
+
+  app.innerHTML = `
+    <div class="app-icon">
+      <img src="icons/${month.icon}" alt="${month.name}">
+    </div>
+    <div class="app-name">${month.name}</div>
+  `;
+
+  app.addEventListener("click", () => openMonth(index));
+
+  appsElement.appendChild(app);
+});
+
+/* ПРИЛОЖЕНИЕ НОВОГО ГОДА */
+
+const newYearApp = document.createElement("div");
+
+newYearApp.className = "app";
+
+newYearApp.innerHTML = `
+  <div class="app-icon">
+    <img src="icons/December.webp" alt="Новый год">
+  </div>
+  <div class="app-name">Новый год</div>
+`;
+
+newYearApp.addEventListener("click", openNewYear);
+
+appsElement.appendChild(newYearApp);
+
+/* =========================================================
+   ОТКРЫТИЕ МЕСЯЦЕВ
+========================================================= */
+
+let currentPhotos = [];
+let currentPhotoIndex = 0;
+
+function openMonth(index) {
+
+  const month = months[index];
+
+  homeScreen.classList.add("hidden");
+  newYearScreen.classList.add("hidden");
+  monthScreen.classList.remove("hidden");
+
+  document.getElementById("monthTitle").textContent = month.name;
+
+  currentPhotos = month.photos;
+
+  document.getElementById("photoCount").textContent =
+    `${currentPhotos.length} фотографий`;
+
+  const grid = document.getElementById("photoGrid");
+
+  grid.innerHTML = "";
+
+  currentPhotos.forEach((photo, photoIndex) => {
+
+    const tile = document.createElement("button");
+
+    tile.className = "photo-tile";
+
+    const image = document.createElement("img");
+
+    image.src = `photos/${photo}`;
+    image.alt = `${month.name} — фотография ${photoIndex + 1}`;
+    image.loading = "lazy";
+
+    tile.appendChild(image);
+
+    tile.addEventListener("click", () => {
+      openViewer(photoIndex);
+    });
+
+    grid.appendChild(tile);
+  });
+}
+
+/* ОТКРЫТИЕ НОВОГОДНЕЙ СТРАНИЦЫ */
+
+function openNewYear() {
+
+  homeScreen.classList.add("hidden");
+  monthScreen.classList.add("hidden");
+  newYearScreen.classList.remove("hidden");
+
+  if (!newYear3D) {
+
+    requestAnimationFrame(() => {
+      initNewYear3D();
+    });
+
+  } else {
+
+    requestAnimationFrame(() => {
+
+      const host = document.getElementById("newYearScene");
+
+      if (host && newYear3D.renderer) {
+
+        newYear3D.renderer.setSize(
+          host.clientWidth,
+          host.clientHeight,
+          false
+        );
+
+        newYear3D.camera.aspect =
+          host.clientWidth / host.clientHeight;
+
+        newYear3D.camera.updateProjectionMatrix();
+      }
+    });
+  }
+}
+
+function goHome() {
+
+  monthScreen.classList.add("hidden");
+  newYearScreen.classList.add("hidden");
+  homeScreen.classList.remove("hidden");
+}
+
+/* =========================================================
+   ПРОСМОТР ФОТО
+========================================================= */
+
+const viewer = document.getElementById("viewer");
+const viewerImage = document.getElementById("viewerImage");
+const viewerPosition = document.getElementById("viewerPosition");
+
+function openViewer(index) {
+
+  currentPhotoIndex = index;
+
+  updateViewer();
+
+  viewer.classList.remove("hidden");
+}
+
+function updateViewer() {
+
+  const photo = currentPhotos[currentPhotoIndex];
+
+  viewerImage.src = `photos/${photo}`;
+
+  viewerPosition.textContent =
+    `${currentPhotoIndex + 1} / ${currentPhotos.length}`;
+}
+
+function closeViewer() {
+  viewer.classList.add("hidden");
+}
+
+function showPrevious(event) {
+
+  if (event) event.stopPropagation();
+
+  if (!currentPhotos.length) return;
+
+  currentPhotoIndex--;
+
+  if (currentPhotoIndex < 0) {
+    currentPhotoIndex = currentPhotos.length - 1;
+  }
+
+  updateViewer();
+}
+
+function showNext(event) {
+
+  if (event) event.stopPropagation();
+
+  if (!currentPhotos.length) return;
+
+  currentPhotoIndex++;
+
+  if (currentPhotoIndex >= currentPhotos.length) {
+    currentPhotoIndex = 0;
+  }
+
+  updateViewer();
+}
+
+function viewerBackgroundClick(event) {
+
+  if (event.target === viewer) {
+    closeViewer();
+  }
+}
+
+/* КЛАВИАТУРА */
+
+document.addEventListener("keydown", event => {
+
+  if (!viewer.classList.contains("hidden")) {
+
+    if (event.key === "Escape") closeViewer();
+    if (event.key === "ArrowLeft") showPrevious();
+    if (event.key === "ArrowRight") showNext();
+  }
+
+  if (!lockScreen.classList.contains("hidden")) {
+
+    if (/^[0-9]$/.test(event.key)) {
+      press(Number(event.key));
+    }
+
+    if (event.key === "Backspace") {
+
+      enteredPassword = enteredPassword.slice(0, -1);
+      errorElement.textContent = "";
+
+      createDots();
+    }
+  }
+});
+
+/* СВАЙП ФОТО */
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+viewer.addEventListener("touchstart", event => {
+
+  if (!event.touches.length) return;
+
+  touchStartX = event.touches[0].clientX;
+  touchStartY = event.touches[0].clientY;
+
+}, { passive: true });
+
+viewer.addEventListener("touchend", event => {
+
+  if (!event.changedTouches.length) return;
+
+  const dx = event.changedTouches[0].clientX - touchStartX;
+  const dy = event.changedTouches[0].clientY - touchStartY;
+
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+
+    if (dx < 0) {
+      showNext();
+    } else {
+      showPrevious();
+    }
+  }
+
+}, { passive: true });
+
+</script>
+</body>
+</html>
