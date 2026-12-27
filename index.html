@@ -872,20 +872,28 @@ function initNewYear3D() {
     event.stopPropagation();
   });
 
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: true,
+    antialias: !isMobile,
     powerPreference: "high-performance"
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  renderer.setPixelRatio(
+    Math.min(
+      window.devicePixelRatio || 1,
+      isMobile ? 1.15 : 1.8
+    )
+  );
+
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+  renderer.shadowMap.enabled = !isMobile;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
   scene.background = null;
   scene.fog = new THREE.FogExp2(0x06150b, 0.035);
@@ -896,23 +904,26 @@ function initNewYear3D() {
 
   /* ОСВЕЩЕНИЕ */
 
-  scene.add(new THREE.HemisphereLight(0xc9e8d4, 0x17130b, 1.8));
+   scene.add(new THREE.HemisphereLight(0xc9e8d4, 0x17130b, 1.8));
 
   const keyLight = new THREE.DirectionalLight(0xffe4b6, 3.2);
   keyLight.position.set(-5, 9, 7);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
-  keyLight.shadow.camera.left = -7;
-  keyLight.shadow.camera.right = 7;
-  keyLight.shadow.camera.top = 9;
-  keyLight.shadow.camera.bottom = -5;
-  keyLight.shadow.bias = -0.0003;
+  keyLight.castShadow = !isMobile;
+
+  if (!isMobile) {
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -7;
+    keyLight.shadow.camera.right = 7;
+    keyLight.shadow.camera.top = 9;
+    keyLight.shadow.camera.bottom = -5;
+    keyLight.shadow.bias = -0.0003;
+  }
+
   scene.add(keyLight);
 
   const fillLight = new THREE.PointLight(0x3b9d5a, 18, 14, 2);
   fillLight.position.set(-4, 3, -4);
   scene.add(fillLight);
-
   const warmLight = new THREE.PointLight(0xffb84e, 25, 12, 2);
   warmLight.position.set(3, 5, 4);
   scene.add(warmLight);
@@ -1106,8 +1117,8 @@ function initNewYear3D() {
   const needleGeometry = new THREE.ConeGeometry(0.028, 0.19, 5, 1);
 
   const mainBranchCapacity = 280;
-  const twigCapacity = 1500;
-  const needleCapacity = 10000;
+  const twigCapacity = isMobile ? 900 : 1500;
+    const needleCapacity = isMobile ? 5200 : 10000;
 
   const mainBranches = new THREE.InstancedMesh(
     mainBranchGeometry, branchMaterials[0], mainBranchCapacity
@@ -1121,11 +1132,14 @@ function initNewYear3D() {
     needleGeometry, needleMaterials[0], needleCapacity
   );
 
-  mainBranches.castShadow = true;
-  mainBranches.receiveShadow = true;
-  twigs.castShadow = true;
-  twigs.receiveShadow = true;
-  needles.castShadow = true;
+    mainBranches.castShadow = !isMobile;
+  mainBranches.receiveShadow = !isMobile;
+
+  twigs.castShadow = !isMobile;
+  twigs.receiveShadow = !isMobile;
+
+  needles.castShadow = !isMobile;
+  needles.receiveShadow = !isMobile;
 
   let mainIndex = 0;
   let twigIndex = 0;
@@ -1262,7 +1276,7 @@ function initNewYear3D() {
 
   /* ДОПОЛНИТЕЛЬНАЯ ХВОЯ ПО ПОВЕРХНОСТИ */
 
-  const extraNeedleCount = 1800;
+  const extraNeedleCount = isMobile ? 900 : 1800;
 
   const extraNeedles = new THREE.InstancedMesh(
     new THREE.ConeGeometry(0.022, 0.17, 5),
@@ -1957,7 +1971,7 @@ function initNewYear3D() {
   });
   /* СНЕГ ВОКРУГ ЁЛКИ */
 
-  const snowCount = 1100;
+  const snowCount = isMobile ? 260 : 1100;
   const snowGeometry = new THREE.BufferGeometry();
   const snowPositions = new Float32Array(snowCount * 3);
   const snowSpeeds = new Float32Array(snowCount);
@@ -2866,17 +2880,31 @@ function initNewYear3D() {
   resizeObserver.observe(host);
   resizeScene();
 
-  /* =====================================================
+    /* =====================================================
      АНИМАЦИЯ СЦЕНЫ
   ===================================================== */
 
   let animationFrame;
+  let lastFrameTime = 0;
 
   const clock = new THREE.Clock();
 
-  function animate() {
+  function animate(timestamp) {
 
     animationFrame = requestAnimationFrame(animate);
+
+    // Не обновляем ёлку, если её экран закрыт
+    if (!host.getClientRects().length) {
+      clock.getDelta();
+      return;
+    }
+
+    // На телефоне ограничиваем частоту до 30 FPS
+    if (isMobile && timestamp - lastFrameTime < 33) {
+      return;
+    }
+
+    lastFrameTime = timestamp;
 
     const delta = Math.min(clock.getDelta(), 0.04);
     const elapsed = clock.elapsedTime;
