@@ -1957,15 +1957,17 @@ function initNewYear3D() {
     highlight.scale.set(0.7, 1.5, 0.35);
     group.add(highlight);
 
-    const ornamentLight = new THREE.PointLight(
-      colorHex,
-      0.45,
-      0.65,
-      2
-    );
+        if (!isMobile) {
+      const ornamentLight = new THREE.PointLight(
+        colorHex,
+        0.45,
+        0.65,
+        2
+      );
 
-    ornamentLight.position.set(0, 0, 0.12);
-    group.add(ornamentLight);
+      ornamentLight.position.set(0, 0, 0.12);
+      group.add(ornamentLight);
+    }
 
     world.add(group);
   });
