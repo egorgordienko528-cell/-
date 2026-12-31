@@ -509,6 +509,13 @@ body { min-height: 100vh; }
   perspective: 1000px;
   overflow: visible;
   -webkit-tap-highlight-color: transparent;
+  transition: height .8s cubic-bezier(.2,.8,.25,1);
+}
+
+.gift-envelope.is-open {
+  aspect-ratio: auto;
+  height: min(54vh, 440px);
+  max-height: 440px;
 }
 
 .gift-envelope-back {
@@ -542,28 +549,52 @@ body { min-height: 100vh; }
   background: linear-gradient(145deg,#fffaf0,#f0dfc5);
   color: #69202a;
   box-shadow: 0 2px 8px rgba(0,0,0,.15);
-  transition: transform 1s cubic-bezier(.2,.8,.25,1);
+  transition: transform 1s cubic-bezier(.2,.8,.25,1),
+              top .8s cubic-bezier(.2,.8,.25,1),
+              left .8s cubic-bezier(.2,.8,.25,1),
+              right .8s cubic-bezier(.2,.8,.25,1),
+              bottom .8s cubic-bezier(.2,.8,.25,1);
+}
+
+.gift-envelope.is-open .gift-envelope-letter {
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: block;
+  padding: 22px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+  transform: translateY(0);
 }
 
 .gift-letter-heading {
+  display: block;
+  margin-bottom: 14px;
+  text-align: center;
   font-size: 19px;
   font-weight: 700;
   color: #9e1836;
 }
 
 .gift-letter-message {
+  display: block;
   max-width: 100%;
   color: #63443c;
   font-family: Georgia,serif;
   font-size: 14px;
   line-height: 1.6;
+  text-align: left;
+  white-space: normal;
   opacity: 0;
   transform: translateY(12px);
   transition: opacity .9s .5s, transform .9s .5s;
 }
 
 .gift-envelope.is-open .gift-envelope-letter {
-  transform: translateY(-48%);
+  transform: translateY(0);
 }
 
 .gift-envelope.is-open .gift-letter-message {
@@ -577,6 +608,13 @@ body { min-height: 100vh; }
   position: absolute;
   inset: 0;
   z-index: 4;
+  transition: opacity .25s;
+}
+
+.gift-envelope.is-open .gift-envelope-front {
+  opacity: 0;
+  pointer-events: none;
+}
   border-radius: 10px;
   background: linear-gradient(145deg,#e8c28e,#b77b47);
   clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
@@ -824,7 +862,7 @@ function initNewYear3D() {
             </span>
 
             <span class="gift-letter-message">
-              Текст письма добавим позже ❤️
+              Хочу поздравить тебя с новым годом, этот год был самый лучший благодаря тебе, весь год практически каждый день мы проводили вместе, радовались и расстраивались, смеялись и грустили, обнимались и ссорились, гуляли и сидели дома, встречали закаты, общались до утра, сидели на уроках, и все это вместе, я создал это приложение чтобы ты все посмотрела и вспомнила моменты вместе за этот год, хочу сказать тебе спасибо за все это время вместе, как мы готовили, дурачились, гуляли, сидели дома, обсуждали всех, играли, ссорились и мирились, катались и все вместе, хочу сказать что этот год был самым лучшим благодаря тебя и я не разу не пожалела что выбрал тебя, кучу раз вспоминал как мы проводили вместе время и не жалею об этом, хочу надеятся что следующий год проведем так же, вместе, ну и хочу ж тебя поздравить с этим новым годом и пожелать тебе чтобы все у тебя, у нас, было хорошо, я безумно тебя люблю принцесса моя, спасибо за этот год❤️‍🩹
             </span>
           </span>
 
